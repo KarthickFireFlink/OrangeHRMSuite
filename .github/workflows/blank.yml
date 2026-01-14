@@ -1,0 +1,34 @@
+name: FireFlink CICD Trigger
+
+on:
+  workflow_dispatch:
+
+jobs:
+  trigger-suite:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger FireFlink Execution
+        run: |
+          curl --location 'https://app.v3.fireflink.com/dashboardexecution/optimize/v3/public/cicd/default-machine' \
+            --header "Content-Type: application/json" \
+            --data-raw "{
+              \"suiteId\": \"SUITE_a4150968-2e73-4387-8a78-8e7d16a7725e\",
+              \"waitConfig\": {
+                \"captureScreenshots\": \"failedSteps\",
+                \"captureVideos\": \"notCapture\",
+                \"delayBetweenSteps\": \"0\",
+                \"delayBetweenStepsUnit\": \"Seconds\",
+                \"explicitWait\": \"20\",
+                \"explicitWaitUnit\": \"Seconds\",
+                \"implicitWait\": \"20\",
+                \"implicitWaitUnit\": \"Seconds\",
+                \"terminateScriptIfTakesMoreTime\": \"30\",
+                \"terminateScriptUnit\": \"Minutes\",
+                \"terminateSuiteIfTakesMoreTime\": \"12\",
+                \"terminateSuiteUnit\": \"Hours\"
+              },
+              \"licenseId\": \"LIC26250\",
+              \"accessToken\": \"${{ secrets.FIREFLINK_ACCESS_TOKEN }}\",
+              \"projectId\": \"PJT1013\"
+            }"
